@@ -3,1045 +3,445 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amelia's Birthday Adventure</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap');
 
-:root {
-  --cream:#fff3df;
-  --pink:#e9a5bd;
-  --rose:#b96988;
-  --brown:#59404c;
-  --mint:#b5dcae;
-  --purple:#c9b3e5;
+:root{
+  --pink:#f6a9c7;--rose:#d96e9e;--purple:#9274c9;
+  --lavender:#d9c7f5;--cream:#fff3dc;--brown:#65465a;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  padding:16px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#efd2dc;
-  color:var(--brown);
-  font-family:'VT323',monospace;
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;background:#302b50;
+  color:var(--brown);font-family:Nunito,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:18px;
 }
-
-.screen {
-  display:none;
-  width:100%;
-  max-width:1050px;
-  padding:24px;
-  background:var(--cream);
-  border:5px solid var(--brown);
-  box-shadow:8px 8px 0 #b8879a;
-  text-align:center;
+#game{
+  width:min(1100px,100%);background:#fff0e8;border:5px solid #f8c5d7;
+  border-radius:22px;overflow:hidden;box-shadow:0 12px 0 #59466f,0 20px 50px #17142c;
 }
-
-.screen.active { display:block; }
-
-h1,h2,h3 {
-  font-family:'Press Start 2P',monospace;
-  line-height:1.8;
+header{
+  background:linear-gradient(90deg,#f7b5d0,#d9c7f5);
+  padding:13px 20px;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;border-bottom:4px solid #fff;
 }
-
-.pixel-title {
-  color:var(--rose);
-  font-size:clamp(18px,4vw,32px);
-  text-shadow:3px 3px #f2c7d5;
-  margin:20px 0;
+.logo{font-family:'Press Start 2P';font-size:12px;line-height:1.7;color:#704e82}
+#status{font-weight:900;font-size:13px}
+main{position:relative;background:#9acb91}
+canvas{
+  display:block;width:100%;height:auto;aspect-ratio:960/600;
+  image-rendering:pixelated;image-rendering:crisp-edges;
 }
-
-.subtitle { font-size:28px; }
-.small { font-size:20px; }
-
-button {
-  border:3px solid var(--brown);
-  background:var(--pink);
-  color:var(--brown);
-  padding:14px 16px;
-  margin:7px;
-  font-family:'Press Start 2P',monospace;
-  font-size:10px;
-  cursor:pointer;
-  box-shadow:4px 4px 0 var(--brown);
+.screen{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:#30264b99;z-index:5;
 }
-
-button:active {
-  transform:translate(3px,3px);
-  box-shadow:1px 1px 0 var(--brown);
+.panel{
+  width:min(540px,96%);max-height:95%;overflow:auto;text-align:center;
+  background:linear-gradient(#fff9f2,#ffe9ef);border:5px solid #e8a6c3;
+  border-radius:18px;padding:24px;box-shadow:0 8px 0 #a66e9b;
 }
-
-button:focus-visible {
-  outline:4px solid var(--purple);
-  outline-offset:3px;
+h1{font-family:'Press Start 2P';font-size:clamp(17px,3vw,27px);line-height:1.7;color:#8c5caa;margin:5px}
+h2{font-family:'Press Start 2P';font-size:14px;line-height:1.8;color:#8c5caa}
+p{line-height:1.55}
+button{
+  border:3px solid #fff;background:linear-gradient(#b49ae8,#8d70c9);
+  color:white;border-radius:12px;padding:12px 18px;font-weight:900;
+  font-size:15px;cursor:pointer;box-shadow:0 4px 0 #654d9d;margin:5px;
 }
-
-input {
-  display:block;
-  width:min(100%,380px);
-  margin:15px auto;
-  padding:14px;
-  border:3px solid var(--brown);
-  background:white;
-  color:var(--brown);
-  text-align:center;
-  font-family:'VT323',monospace;
-  font-size:28px;
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #654d9d}
+button.secondary{background:linear-gradient(#f6bfd5,#df83aa);box-shadow:0 4px 0 #ae6388}
+input{
+  width:90%;padding:13px;border:3px solid #e7b2ca;border-radius:12px;
+  font:800 16px Nunito;color:#65465a;margin:10px 0;outline:none;
 }
-
-.character-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  max-width:700px;
-  margin:20px auto;
+.avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.avatar{
+  border:3px solid #e7c4d4;border-radius:12px;padding:8px 3px;
+  background:#fff;cursor:pointer;font-weight:900;
 }
-
-.character-card {
-  background:#fffaf0;
-  border:3px solid #a98b91;
-  padding:8px;
-  cursor:pointer;
+.avatar.selected{border-color:#9878cf;background:#eee5ff;box-shadow:0 0 0 3px #cbb9ed}
+.avatar .face{font-size:35px;display:block;margin-bottom:5px}
+.small{font-size:12px;color:#866e83}
+#hud{
+  position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;
 }
-
-.character-card.selected {
-  background:#e2f0d9;
-  border:4px solid #6b9e75;
-  transform:translateY(-3px);
+.hudbox{
+  background:#fff4e8ed;border:3px solid #e6b2cb;border-radius:10px;
+  padding:7px 11px;font-size:12px;font-weight:900;
 }
-
-.character-card canvas {
-  width:100%;
-  max-width:110px;
-  height:auto;
-  image-rendering:pixelated;
+#quest{
+  position:absolute;right:12px;top:12px;width:190px;z-index:2;
+  background:#fff4e8ed;border:3px solid #e6b2cb;border-radius:12px;
+  padding:10px;font-size:12px;font-weight:800;
 }
-
-.character-card p {
-  font-size:20px;
-  margin:5px 0;
+#quest strong{display:block;color:#986bb0;margin-bottom:5px}
+#quest div{margin:5px 0}
+#dialog{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  width:min(650px,94%);background:#fff4e9f5;border:4px solid #e5a7c3;
+  border-radius:14px;padding:12px 15px;z-index:3;display:none;
+  font-weight:800;box-shadow:0 5px 0 #a76e9a;
 }
-
-#gameScreen { padding:12px; }
-
-.hud {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  font-size:23px;
-  padding:8px;
+#dialog button{float:right;margin:0;padding:7px 12px}
+#mobile{
+  position:absolute;bottom:15px;left:15px;z-index:4;display:none;
+  grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px 42px;gap:3px;
 }
-
-.game-frame {
-  border:5px solid var(--brown);
-  background:#a8d89a;
-  position:relative;
-  overflow:hidden;
-}
-
-#gameCanvas {
-  display:block;
-  width:100%;
-  height:auto;
-  image-rendering:pixelated;
-}
-
-.dialog {
-  display:none;
-  position:absolute;
-  left:2%;
-  right:2%;
-  bottom:2%;
-  background:#fff5e4;
-  border:4px solid var(--brown);
-  padding:12px 16px;
-  text-align:left;
-  box-shadow:5px 5px rgba(50,30,40,.2);
-}
-
-.dialog.show { display:block; }
-
-.dialog h3 {
-  font-size:12px;
-  color:var(--rose);
-}
-
-.dialog p {
-  font-size:24px;
-  margin:8px 0;
-}
-
-.dialog button {
-  display:block;
-  margin-left:auto;
-}
-
-.controls {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:16px;
-  padding:10px;
-}
-
-.dpad {
-  display:grid;
-  grid-template-columns:repeat(3,48px);
-  grid-template-rows:repeat(2,43px);
-  gap:4px;
-}
-
-.dpad button {
-  margin:0;
-  padding:5px;
-  font-size:15px;
-}
-
-.action {
-  border-radius:50%;
-  width:75px;
-  height:75px;
-  background:var(--mint);
-  font-size:17px;
-}
-
-.hint { font-size:19px; }
-
-.info-card {
-  max-width:620px;
-  margin:20px auto;
-  padding:20px;
-  background:#fff;
-  border:4px dashed var(--rose);
-  font-size:26px;
-  line-height:1.6;
-}
-
-@media(max-width:650px) {
-  body { padding:6px; }
-  .screen { padding:10px; }
-  .character-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  button { font-size:9px; padding:11px; }
-  .hud { font-size:18px; }
-  .dialog p { font-size:20px; }
+#mobile button{padding:0;margin:0;border-radius:9px;font-size:19px;opacity:.88}
+#action{position:absolute;bottom:25px;right:18px;z-index:4;border-radius:50%;width:65px;height:65px}
+#invitation{line-height:1.8}
+#invitation .date{font-family:'Press Start 2P';font-size:13px;color:#9569ba;line-height:2.2}
+.hidden{display:none!important}
+footer{text-align:center;padding:10px;font-size:11px;font-weight:800;color:#896e84}
+@media(max-width:650px){
+ body{padding:5px}#game{border-width:3px;border-radius:13px}
+ header{padding:9px 12px}.logo{font-size:9px}
+ #quest{width:145px;font-size:10px;padding:7px}
+ #hud{left:5px;top:5px}.hudbox{font-size:10px;padding:5px}
+ #mobile{display:grid}#action{width:54px;height:54px;bottom:18px}
+ .panel{padding:14px}.avatars{gap:4px}.avatar{font-size:12px}
 }
 </style>
 </head>
-
 <body>
+<div id="game">
+<header>
+  <div class="logo">✦ AMELIA'S BIRTHDAY ADVENTURE ✦</div>
+  <div id="status">UN MUNDO MÁGICO TE ESPERA</div>
+</header>
+<main>
+<canvas id="world" width="960" height="600"></canvas>
 
-<!-- INICIO -->
-<section id="startScreen" class="screen active">
-  <p class="subtitle">✦ UN MUNDO MÁGICO TE ESPERA ✦</p>
-  <h1 class="pixel-title">AMELIA'S<br> BIRTHDAY<br> ADVENTURE</h1>
-  <div style="font-size:75px;margin:20px">🌸 ✨ 🦝</div>
-  <p class="subtitle">Una aventura muy especial está por comenzar.</p>
-  <p class="small">Explora, encuentra secretos y descubre una invitación.</p>
-  <button onclick="showScreen('characterScreen')">COMENZAR AVENTURA ▶</button>
-</section>
+<div id="title" class="screen">
+ <div class="panel">
+  <div style="font-size:44px">👑 ✨ 🌸</div>
+  <h1>Amelia's<br>Birthday Adventure</h1>
+  <p>Una aventura mágica está por comenzar...</p>
+  <p>Explora un pueblo encantado, conoce a Amelia y ayuda a Mimu a encontrar las sorpresas.</p>
+  <button onclick="showChoose()">▶ COMENZAR AVENTURA</button>
+  <p class="small">Un pequeño mundo lleno de magia y amistad ♡</p>
+ </div>
+</div>
 
-<!-- PERSONAJE -->
-<section id="characterScreen" class="screen">
-  <h2 class="pixel-title">CREA TU AVENTURERO</h2>
-  <p class="subtitle">¿Cómo te llamas?</p>
-
-  <input id="playerName" type="text" maxlength="18"
-    placeholder="Escribe tu nombre" autocomplete="off">
-
-  <p class="subtitle">Elige tu personaje:</p>
-
-  <div class="character-grid">
-    <div class="character-card selected" onclick="chooseCharacter(0,this)">
-      <canvas id="preview0" width="96" height="112"></canvas>
-      <p>Leo</p>
-      <p>Explorador</p>
-    </div>
-
-    <div class="character-card" onclick="chooseCharacter(1,this)">
-      <canvas id="preview1" width="96" height="112"></canvas>
-      <p>Luna</p>
-      <p>Aventurera</p>
-    </div>
-
-    <div class="character-card" onclick="chooseCharacter(2,this)">
-      <canvas id="preview2" width="96" height="112"></canvas>
-      <p>Max</p>
-      <p>Viajero</p>
-    </div>
-
-    <div class="character-card" onclick="chooseCharacter(3,this)">
-      <canvas id="preview3" width="96" height="112"></canvas>
-      <p>Emma</p>
-      <p>Exploradora</p>
-    </div>
+<div id="choose" class="screen hidden">
+ <div class="panel">
+  <h2>ELIGE TU AVENTURERO</h2>
+  <p>¿Cómo te llamas?</p>
+  <input id="playerName" maxlength="16" placeholder="Escribe tu nombre..." autocomplete="off">
+  <p>Elige tu personaje:</p>
+  <div class="avatars">
+   <div class="avatar selected" data-avatar="0" onclick="selectAvatar(0,this)"><span class="face">👧🏻</span>Luna</div>
+   <div class="avatar" data-avatar="1" onclick="selectAvatar(1,this)"><span class="face">🧑🏻</span>Leo</div>
+   <div class="avatar" data-avatar="2" onclick="selectAvatar(2,this)"><span class="face">👩🏼</span>Emma</div>
+   <div class="avatar" data-avatar="3" onclick="selectAvatar(3,this)"><span class="face">👦🏽</span>Max</div>
   </div>
+  <button onclick="startGame()">¡A JUGAR!</button>
+  <p class="small">Podrás explorar con las flechas o con WASD.</p>
+ </div>
+</div>
 
-  <p id="nameError" class="small" style="color:#b54c70"></p>
-  <button onclick="startGame()">ENTRAR AL MUNDO ▶</button>
-</section>
+<div id="hud" class="hidden">
+ <div class="hudbox">⭐ <span id="stars">0</span> / 3</div>
+ <div class="hudbox">♡ <span id="playerLabel">Aventurero</span></div>
+</div>
+<div id="quest" class="hidden">
+ <strong>✦ MISIONES MÁGICAS</strong>
+ <div id="q1">☆ Habla con Amelia</div>
+ <div id="q2">☆ Encuentra a Mimu</div>
+ <div id="q3">☆ Descubre la sorpresa</div>
+ <div class="small">Acércate y presiona E</div>
+</div>
+<div id="dialog"></div>
 
-<!-- JUEGO -->
-<section id="gameScreen" class="screen">
-  <div class="hud">
-    <span>✦ <span id="hudName">AVENTURERO</span></span>
-    <span>⭐ MISIONES: <strong id="starCount">0/4</strong></span>
-  </div>
+<div id="mobile">
+ <span></span><button data-key="ArrowUp">▲</button><span></span>
+ <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+</div>
+<button id="action" class="hidden" onclick="interact()">E</button>
 
-  <div class="game-frame">
-    <canvas id="gameCanvas" width="960" height="640"></canvas>
-
-    <div class="dialog" id="dialog">
-      <h3 id="dialogTitle">¡HOLA!</h3>
-      <p id="dialogText"></p>
-      <button onclick="closeDialog()">CONTINUAR ▶</button>
-    </div>
-  </div>
-
-  <div class="controls">
-    <div>
-      <div class="hint">MOVERSE</div>
-      <div class="dpad">
-        <span></span>
-        <button onpointerdown="touchMove(0,-1)">▲</button>
-        <span></span>
-        <button onpointerdown="touchMove(-1,0)">◀</button>
-        <button onpointerdown="touchMove(0,1)">▼</button>
-        <button onpointerdown="touchMove(1,0)">▶</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="hint">INTERACTUAR</div>
-      <button class="action" onclick="interact()">A</button>
-    </div>
-  </div>
-
-  <p class="hint">
-    Usa las flechas para caminar y A, Enter o espacio para interactuar.
-  </p>
-</section>
-
-<!-- FINAL -->
-<section id="endingScreen" class="screen">
-  <h1 class="pixel-title">¡AVENTURA COMPLETADA!</h1>
-  <div style="font-size:70px">🎂 🌸 ✨</div>
-  <p class="subtitle" id="endingGreeting"></p>
-
-  <div class="info-card">
-    <strong>¡ESTÁS INVITADO!</strong><br>
-    Al cumpleaños de<br>
-    <strong>AMELIA CHARLOTTE</strong><br><br>
-    📅 5 de diciembre de 2026<br>
-    🕒 3:00 de la tarde<br>
-    📍 Lugar: Próximamente
-  </div>
-
-  <p class="subtitle">¡Nos vemos en esta gran aventura!</p>
-  <button onclick="confirmAttendance()">CONFIRMAR POR WHATSAPP</button>
-</section>
+<div id="end" class="screen hidden">
+ <div class="panel" id="invitation">
+  <div style="font-size:42px">🎂 🎀 ✨</div>
+  <h1>¡LO LOGRASTE!</h1>
+  <h2>¡Estás invitado!</h2>
+  <p>Amelia quiere compartir contigo un día lleno de alegría, juegos y mucha magia.</p>
+  <div class="date">5 DICIEMBRE 2026<br>3:00 PM</div>
+  <p><strong>📍 Lugar:</strong> Próximamente</p>
+  <p>¡No faltes a esta aventura tan especial!</p>
+  <button onclick="confirmWhatsApp()">💌 CONFIRMAR ASISTENCIA</button>
+  <button class="secondary" onclick="location.reload()">↻ VOLVER A JUGAR</button>
+  <p class="small">La confirmación se enviará por WhatsApp.</p>
+ </div>
+</div>
+</main>
+<footer>✧ Hecho con cariño para celebrar a Amelia Charlotte ✧</footer>
+</div>
 
 <script>
-// ===================================
-// CONFIGURACIÓN
-// ===================================
+const canvas=document.getElementById('world');
+const ctx=canvas.getContext('2d');
+ctx.imageSmoothingEnabled=false;
 
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+let screen='title',avatar=0,playerName='Aventurero';
+let px=480,py=390,dir='down',moving=false,frame=0;
+let stars=0,quests=[false,false,false];
+let keys={};
+let dialogOpen=false;
 
-const TILE = 32;
-const WORLD_W = 48;
-const WORLD_H = 36;
-
-let playerName = '';
-let selectedCharacter = 0;
-let stars = 0;
-let dialogOpen = false;
-let completed = [];
-let animationFrame = 0;
-let lastMove = 0;
-
-const camera = {x:0,y:0};
-
-const player = {
-  x:23,
-  y:22,
-  direction:'down',
-  walking:false
-};
-
-// Colores de los cuatro personajes.
-// Cabello, ropa y silueta permiten distinguirlos.
-
-const characterStyles = [
-  {
-    hair:'#68412f',
-    clothes:'#78a9cf',
-    pants:'#435b7d',
-    gender:'boy',
-    skin:'#efc49f'
-  },
-  {
-    hair:'#593a32',
-    clothes:'#df8eae',
-    pants:'#a65f82',
-    gender:'girl',
-    skin:'#f3c9a8'
-  },
-  {
-    hair:'#302a32',
-    clothes:'#9b83c6',
-    pants:'#475d75',
-    gender:'boy',
-    skin:'#dca981'
-  },
-  {
-    hair:'#b97848',
-    clothes:'#d6a66f',
-    pants:'#bd7894',
-    gender:'girl',
-    skin:'#f2c9a8'
-  }
+const colors=[
+ {hair:'#704638',skin:'#f4c6a5',shirt:'#ed82b0',pants:'#8c69ad',bow:'#f7a5c9'},
+ {hair:'#333b58',skin:'#e9b58e',shirt:'#6e91c8',pants:'#394d7a',bow:'#a9c8f1'},
+ {hair:'#d8a65f',skin:'#f3c9a6',shirt:'#a88ad6',pants:'#6c589a',bow:'#d9c1ff'},
+ {hair:'#754d36',skin:'#c98f68',shirt:'#659c83',pants:'#425f55',bow:'#a9d8ba'}
 ];
 
-// ===================================
-// PERSONAJES PIXELADOS
-// ===================================
-
-function pixel(x,y,w,h,color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x),Math.round(y),w,h);
-}
-
-function drawHeroAt(px,py,style,frame,direction) {
-  const bob = frame % 2 ? 2 : 0;
-
-  // Sombra
-  pixel(px+5,py+27,22,5,'#6f8764');
-
-  // Piernas
-  if(style.gender === 'girl') {
-    pixel(px+8,py+23+bob,6,8,style.pants);
-    pixel(px+18,py+23-bob,6,8,style.pants);
-    pixel(px+7,py+20,18,7,style.clothes);
-    pixel(px+7,py+24,18,5,style.clothes);
-  } else {
-    pixel(px+8,py+22+bob,7,10,style.pants);
-    pixel(px+18,py+22-bob,7,10,style.pants);
-    pixel(px+7,py+16,19,12,style.clothes);
-  }
-
-  // Brazos
-  pixel(px+4,py+17,5,10,style.skin);
-  pixel(px+23,py+17,5,10,style.skin);
-
-  // Cabeza
-  pixel(px+7,py+3,19,16,style.skin);
-
-  // Cabello
-  pixel(px+6,py+2,20,7,style.hair);
-  pixel(px+5,py+6,5,12,style.hair);
-  pixel(px+23,py+6,4,10,style.hair);
-
-  if(style.gender === 'girl') {
-    pixel(px+5,py+12,5,11,style.hair);
-    pixel(px+23,py+12,5,11,style.hair);
-    pixel(px+5,py+2,7,6,'#e7a4bb');
-  } else {
-    pixel(px+8,py,16,5,style.hair);
-    pixel(px+22,py+4,4,4,style.hair);
-  }
-
-  // Ojos según orientación
-  if(direction === 'up') {
-    pixel(px+10,py+10,12,3,style.hair);
-  } else if(direction === 'left') {
-    pixel(px+9,py+10,3,3,'#49343a');
-  } else if(direction === 'right') {
-    pixel(px+20,py+10,3,3,'#49343a');
-  } else {
-    pixel(px+11,py+10,3,3,'#49343a');
-    pixel(px+20,py+10,3,3,'#49343a');
-  }
-
-  // Zapatos
-  pixel(px+7,py+29,8,3,'#59404c');
-  pixel(px+18,py+29,8,3,'#59404c');
-}
-
-function drawMimu(px,py) {
-  // Criatura original Mimu
-  pixel(px+5,py+27,23,4,'#7e9872');
-  pixel(px+6,py+10,21,17,'#fff0d9');
-  pixel(px+5,py+5,9,10,'#fff0d9');
-  pixel(px+20,py+5,9,10,'#fff0d9');
-  pixel(px+7,py+7,5,6,'#d995b2');
-  pixel(px+22,py+7,5,6,'#d995b2');
-
-  pixel(px+12,py+14,3,3,'#59404c');
-  pixel(px+21,py+14,3,3,'#59404c');
-
-  pixel(px+15,py+5,6,6,'#c9b3e5');
-  pixel(px+24,py+21,8,6,'#b5dcae');
-  pixel(px+28,py+18,5,5,'#b5dcae');
-}
-
-function drawAmelia(px,py) {
-  const style = {
-    hair:'#6b4134',
-    clothes:'#ec9bb8',
-    pants:'#b56e8e',
-    gender:'girl',
-    skin:'#f1c4a3'
-  };
-
-  drawHeroAt(px,py,style,animationFrame,'down');
-
-  // Lazo especial
-  pixel(px+23,py+4,5,5,'#e5b8d1');
-}
-
-// ===================================
-// PERSONAJES DE SELECCIÓN
-// ===================================
-
-function drawPreviews() {
-  characterStyles.forEach((style,index) => {
-    const preview = document.getElementById('preview'+index);
-    const pctx = preview.getContext('2d');
-
-    pctx.clearRect(0,0,96,112);
-
-    const oldCtx = ctx;
-
-    // Dibujar el personaje con un contexto auxiliar
-    pctx.fillStyle = '#e8f0d9';
-    pctx.fillRect(0,0,96,112);
-
-    function pp(x,y,w,h,color) {
-      pctx.fillStyle=color;
-      pctx.fillRect(x,y,w,h);
-    }
-
-    pp(27,85,42,6,'#a2bc8d');
-
-    if(style.gender === 'girl') {
-      pp(39,64,7,19,style.pants);
-      pp(51,64,7,19,style.pants);
-      pp(34,54,28,22,style.clothes);
-      pp(32,60,32,15,style.clothes);
-    } else {
-      pp(38,65,9,19,style.pants);
-      pp(51,65,9,19,style.pants);
-      pp(34,51,30,25,style.clothes);
-    }
-
-    pp(29,51,7,18,style.skin);
-    pp(62,51,7,18,style.skin);
-    pp(36,24,26,27,style.skin);
-    pp(34,22,30,12,style.hair);
-    pp(33,30,6,17,style.hair);
-    pp(61,30,5,14,style.hair);
-
-    if(style.gender === 'girl') {
-      pp(33,42,7,18,style.hair);
-      pp(61,42,7,18,style.hair);
-      pp(33,20,9,8,'#e7a4bb');
-    }
-
-    pp(41,37,4,4,'#49343a');
-    pp(53,37,4,4,'#49343a');
-    pp(36,82,11,5,'#59404c');
-    pp(51,82,11,5,'#59404c');
-  });
-}
-
-// ===================================
-// PANTALLAS Y SELECCIÓN
-// ===================================
-
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-function chooseCharacter(index,element) {
-  selectedCharacter = index;
-
-  document.querySelectorAll('.character-card').forEach(card => {
-    card.classList.remove('selected');
-  });
-
-  element.classList.add('selected');
-}
-
-function startGame() {
-  const name = document.getElementById('playerName').value.trim();
-
-  if(!name) {
-    document.getElementById('nameError').textContent =
-      '¡Escribe tu nombre para comenzar!';
-    document.getElementById('playerName').focus();
-    return;
-  }
-
-  playerName = name;
-
-  document.getElementById('hudName').textContent = playerName;
-  document.getElementById('endingGreeting').textContent =
-    '¡Lo lograste, '+playerName+'!';
-
-  showScreen('gameScreen');
-  drawMap();
-}
-
-// ===================================
-// MUNDO Y CAMINOS
-// ===================================
-
-const blocked = new Set();
-const decorations = [];
-
-function key(x,y) { return x+','+y; }
-
-function blockRect(x,y,w,h) {
-  for(let yy=y;yy<y+h;yy++) {
-    for(let xx=x;xx<x+w;xx++) {
-      blocked.add(key(xx,yy));
-    }
-  }
-}
-
-function makeWorld() {
-  // Caminos principales
-  for(let x=2;x<46;x++) {
-    for(let dy=0;dy<2;dy++) {
-      decorations.push({x,y:22+dy,type:'path'});
-    }
-  }
-
-  for(let y=4;y<32;y++) {
-    for(let dx=0;dx<2;dx++) {
-      decorations.push({x:23+dx,y,type:'path'});
-    }
-  }
-
-  for(let x=7;x<24;x++) {
-    decorations.push({x,y:9,type:'path'});
-  }
-
-  for(let x=24;x<39;x++) {
-    decorations.push({x,y:15,type:'path'});
-  }
-
-  // Árboles
-  for(let y=3;y<33;y++) {
-    for(let x=2;x<46;x++) {
-      if(
-        (x*7+y*11)%19===0 &&
-        Math.abs(x-23)>4 &&
-        Math.abs(y-22)>3
-      ) {
-        decorations.push({x,y,type:'tree'});
-        blocked.add(key(x,y));
-      }
-    }
-  }
-
-  // Árboles decorativos en grupos
-  const forest = [
-    [5,5],[6,5],[5,6],[10,15],[11,15],
-    [34,5],[35,5],[36,5],[39,10],
-    [40,10],[41,10],[6,29],[7,29],
-    [8,29],[34,28],[35,28],[36,28]
-  ];
-
-  forest.forEach(([x,y]) => {
-    decorations.push({x,y,type:'tree'});
-    blocked.add(key(x,y));
-  });
-
-  // Lago
-  for(let y=3;y<8;y++) {
-    for(let x=36;x<43;x++) {
-      blocked.add(key(x,y));
-      decorations.push({x,y,type:'water'});
-    }
-  }
-
-  // Edificios
-  blockRect(5,17,5,4);
-  blockRect(14,5,5,3);
-  blockRect(32,18,7,4);
-
-  // Jardines y flores
-  for(let i=0;i<90;i++) {
-    const x=(i*13+7)%WORLD_W;
-    const y=(i*17+4)%WORLD_H;
-
-    if(!blocked.has(key(x,y))) {
-      decorations.push({
-        x,y,
-        type:'flower',
-        color:i%3
-      });
-    }
-  }
-}
-
-makeWorld();
-
-// ===================================
-// EDIFICIOS Y PERSONAJES DEL MUNDO
-// ===================================
-
-const buildings = [
-  {x:5,y:17,w:5,h:4,color:'#e8a6bd',roof:'#a75f7c',name:'Casa de Amelia'},
-  {x:14,y:5,w:5,h:3,color:'#c8b1e4',roof:'#8d72b5',name:'Tienda de regalos'},
-  {x:32,y:18,w:7,h:4,color:'#f0c47e',roof:'#b87b54',name:'Salón de fiestas'}
+const missions=[
+ {x:480,y:260,type:'amelia'},
+ {x:690,y:390,type:'mimu'},
+ {x:805,y:180,type:'gift'}
 ];
 
-const npcs = [
-  {
-    id:'amelia',
-    x:23,y:10,
-    name:'Amelia',
-    title:'¡Una invitación especial!',
-    message:'¡Hola, '+ 'AVENTURERO' +'! Soy Amelia Charlotte. Mi cumpleaños será el 5 de diciembre de 2026 a las 3:00 de la tarde. ¡Quiero que me acompañes!',
-    type:'amelia'
-  },
-  {
-    id:'mimu',
-    x:8,y:9,
-    name:'Mimu',
-    title:'¡Conoce a Mimu!',
-    message:'¡Este es Mimu! Un pequeño espíritu del bosque. Le encanta explorar, jugar y acompañar a sus amigos. ¡Ahora forma parte de esta aventura!',
-    type:'mimu'
-  },
-  {
-    id:'gifts',
-    x:12,y:23,
-    name:'Regalos',
-    title:'¡Zona de sorpresas!',
-    message:'¡Habrá juegos, sorpresas y mucha diversión! Ven con toda la energía para disfrutar de este día tan especial.',
-    type:'gift'
-  },
-  {
-    id:'party',
-    x:35,y:15,
-    name:'Fiesta',
-    title:'¡El gran lugar!',
-    message:'La fiesta será el 5 de diciembre de 2026 a las 3:00 de la tarde. El lugar todavía está por confirmarse. ¡Pronto tendremos más noticias!',
-    type:'party'
-  }
-];
-
-// ===================================
-// DIBUJAR MUNDO
-// ===================================
-
-function drawGround() {
-  for(let y=0;y<WORLD_H;y++) {
-    for(let x=0;x<WORLD_W;x++) {
-      const px=x*TILE-camera.x;
-      const py=y*TILE-camera.y;
-
-      pixel(px,py,TILE,TILE,'#a8d79c');
-
-      if((x+y)%3===0) {
-        pixel(px+7,py+9,3,3,'#91c789');
-      }
-      if((x*3+y)%7===0) {
-        pixel(px+23,py+23,3,3,'#8bc183');
-      }
-    }
-  }
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function text(t,x,y,size=14,color='#fff'){
+ ctx.font='bold '+size+'px Nunito';ctx.fillStyle=color;ctx.fillText(t,x,y);
 }
-
-function drawDecorations() {
-  decorations.forEach(d => {
-    const px=d.x*TILE-camera.x;
-    const py=d.y*TILE-camera.y;
-
-    if(px < -40 || py < -40 || px > canvas.width || py > canvas.height) return;
-
-    if(d.type==='path') {
-      pixel(px,py,32,32,'#e8d4ac');
-      pixel(px+5,py+7,5,4,'#d7bd91');
-      pixel(px+20,py+21,4,3,'#d7bd91');
-    }
-
-    if(d.type==='tree') {
-      pixel(px+13,py+20,8,13,'#80583d');
-      pixel(px+3,py+8,27,20,'#568d5d');
-      pixel(px+7,py+2,20,18,'#69a86b');
-      pixel(px+11,py+4,8,8,'#83c77c');
-      pixel(px+3,py+13,8,9,'#73b879');
-    }
-
-    if(d.type==='water') {
-      pixel(px,py,32,32,'#83c9dc');
-      pixel(px+5,py+9,13,3,'#c5eef0');
-      pixel(px+18,py+23,9,3,'#b4e5e9');
-    }
-
-    if(d.type==='flower') {
-      const colors=['#f3a8c2','#f5d27e','#d6b9ee'];
-      pixel(px+15,py+15,4,4,colors[d.color]);
-      pixel(px+13,py+13,3,3,'#fff2dd');
-      pixel(px+18,py+13,3,3,'#fff2dd');
-      pixel(px+15,py+18,4,4,'#fff2dd');
-    }
-  });
+function rounded(x,y,w,h,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
 }
-
-function drawBuildings() {
-  buildings.forEach(b => {
-    const px=b.x*TILE-camera.x;
-    const py=b.y*TILE-camera.y;
-
-    pixel(px+4,py+5,b.w*TILE,b.h*TILE,'#8c725e');
-    pixel(px,py,b.w*TILE,b.h*TILE,b.color);
-
-    // Techo
-    pixel(px-5,py-9,b.w*TILE+10,17,b.roof);
-    pixel(px+5,py-13,b.w*TILE-10,7,b.roof);
-
-    // Ventanas
-    for(let i=0;i<b.w-1;i+=2) {
-      pixel(px+10+i*32,py+24,13,15,'#b7d9dc');
-      pixel(px+15+i*32,py+24,3,15,'#fff0d9');
-    }
-
-    // Puerta
-    pixel(px+b.w*TILE/2-9,py+b.h*TILE-25,18,25,'#805b49');
-    pixel(px+b.w*TILE/2+4,py+b.h*TILE-13,3,3,'#f3d28c');
-  });
+function drawTile(x,y,c1,c2){
+ rect(x,y,32,32,c1);
+ rect(x+5,y+6,3,3,c2);rect(x+22,y+19,3,3,c2);
+ rect(x+12,y+26,2,2,c2);
 }
-
-function drawNPCs() {
-  npcs.forEach(n => {
-    const px=n.x*TILE-camera.x;
-    const py=n.y*TILE-camera.y;
-
-    if(n.type==='mimu') {
-      drawMimu(px,py);
-    } else if(n.type==='amelia') {
-      drawAmelia(px,py);
-    } else if(n.type==='gift') {
-      pixel(px+6,py+10,22,18,'#d88fae');
-      pixel(px+14,py+10,6,18,'#f7d782');
-      pixel(px+6,py+16,22,5,'#f7d782');
-      pixel(px+12,py+5,10,6,'#f7d782');
-    } else {
-      pixel(px+5,py+12,24,16,'#e8a5bd');
-      pixel(px+13,py+5,8,8,'#fff0d9');
-      pixel(px+15,py+5,4,18,'#fff0d9');
-    }
-
-    ctx.font='18px VT323';
-    ctx.textAlign='center';
-    ctx.fillStyle='#59404c';
-    ctx.fillText(n.name,px+16,py-4);
-  });
+function flower(x,y){
+ rect(x+4,y+7,3,5,'#39835d');
+ rect(x+1,y+3,4,4,'#f5a8ce');rect(x+6,y+2,4,4,'#f7c3df');
+ rect(x+4,y+5,3,3,'#f6d878');
 }
-
-function updateCamera() {
-  camera.x=player.x*TILE-canvas.width/2+TILE/2;
-  camera.y=player.y*TILE-canvas.height/2+TILE/2;
-
-  camera.x=Math.max(0,Math.min(camera.x,WORLD_W*TILE-canvas.width));
-  camera.y=Math.max(0,Math.min(camera.y,WORLD_H*TILE-canvas.height));
+function tree(x,y,pink=false){
+ rect(x+12,y+26,12,14,'#81523d');
+ rect(x+3,y+11,28,23,'#357c54');
+ rect(x+7,y+3,22,24,pink?'#ed9ec5':'#4e9a65');
+ rect(x+11,y,15,19,pink?'#f6b5d2':'#65ae75');
+ rect(x+8,y+10,5,5,pink?'#ffd5e5':'#8bc986');
+ rect(x+22,y+15,5,5,pink?'#d77fae':'#347c53');
 }
-
-function drawPlayer() {
-  const style=characterStyles[selectedCharacter];
-  const px=player.x*TILE-camera.x;
-  const py=player.y*TILE-camera.y;
-
-  drawHeroAt(px,py,style,animationFrame,player.direction);
+function house(x,y){
+ rect(x+4,y+18,70,42,'#f6d7b4');
+ rect(x,y+12,78,12,'#9c719d');
+ rect(x+7,y+5,64,17,'#b78ab0');
+ rect(x+12,y+23,53,35,'#ffe7c9');
+ rect(x+18,y+31,14,15,'#8eacc1');
+ rect(x+48,y+36,13,22,'#986c67');
+ rect(x+20,y+33,10,2,'#fff');
+ rect(x+50,y+39,9,3,'#e4c3a0');
 }
-
-function drawMap() {
-  updateCamera();
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  drawGround();
-  drawDecorations();
-  drawBuildings();
-  drawNPCs();
-  drawPlayer();
+function castle(x,y){
+ rect(x+12,y+40,145,70,'#d9bce2');
+ rect(x,y+22,34,90,'#c9a7d8');
+ rect(x+135,y+22,34,90,'#c9a7d8');
+ rect(x+57,y+7,55,103,'#ead1ed');
+ rect(x+2,y+10,30,15,'#9875b5');
+ rect(x+137,y+10,30,15,'#9875b5');
+ rect(x+60,y,49,15,'#9875b5');
+ rect(x+11,y,10,12,'#f4d4e7');
+ rect(x+146,y,10,12,'#f4d4e7');
+ rect(x+78,y-13,10,15,'#f5c0d6');
+ rect(x+69,y+55,31,55,'#9872a9');
+ rect(x+77,y+62,15,48,'#5d4778');
+ for(let i=0;i<4;i++){rect(x+18+i*38,y+33,13,20,'#8fa9c8');rect(x+21+i*38,y+36,7,14,'#d5e9f2')}
 }
-
-// ===================================
-// MOVIMIENTO Y COLISIONES
-// ===================================
-
-function isBlocked(x,y) {
-  if(x<0 || y<0 || x>=WORLD_W || y>=WORLD_H) return true;
-  if(blocked.has(key(x,y))) return true;
-
-  if(npcs.some(n=>n.x===x && n.y===y)) return true;
-
-  return false;
+function drawMap(){
+ // Pasto base
+ for(let y=0;y<600;y+=32)for(let x=0;x<960;x+=32){
+  drawTile(x,y,((x/32+y/32)%2===0)?'#91c985':'#9bd18d','#83bd7b');
+ }
+ // Caminos
+ rect(0,360,960,74,'#e8c99e');
+ rect(420,0,75,600,'#e8c99e');
+ rect(0,365,960,7,'#f5dfbb');rect(0,425,960,6,'#d7b78e');
+ rect(420,0,7,600,'#f5dfbb');rect(488,0,6,600,'#d7b78e');
+ // Rio
+ rect(0,500,960,100,'#76c5d1');
+ for(let x=0;x<960;x+=60){rect(x,520,24,3,'#b4e7e8');rect(x+25,558,18,3,'#b4e7e8')}
+ // Puente
+ rect(390,493,120,66,'#9b6d57');
+ for(let x=395;x<510;x+=22){rect(x,496,12,60,'#c99a72');rect(x,496,12,4,'#f1d0a5')}
+ // Plaza
+ rounded(350,230,220,125,22,'#d7c2da');
+ rounded(360,240,200,105,18,'#eed9dc');
+ rect(444,270,30,38,'#a8d6d5');
+ rect(450,260,18,15,'#d5eeee');
+ rect(457,251,5,12,'#fff');
+ // Castillo, casas
+ castle(390,45);
+ house(90,220);house(730,250);house(105,440);
+ // Arboles alrededor
+ const trees=[[35,40],[130,50],[220,70],[300,40],[570,65],[660,40],[820,50],[900,120],
+ [40,150],[180,150],[280,180],[630,160],[850,190],[920,300],[40,300],[150,310],
+ [270,470],[570,450],[650,470],[850,450],[920,510],[70,510]];
+ trees.forEach((t,i)=>tree(t[0],t[1],i%4===0));
+ // Flores
+ for(let i=0;i<60;i++){
+  let x=(i*137+37)%950,y=(i*83+23)%475;
+  if((x>350&&x<570)||(x>400&&x<510))continue;
+  flower(x,y);
+ }
+ // Farolitos
+ [[325,330],[590,330],[340,445],[615,445]].forEach(([x,y])=>{
+  rect(x+7,y,5,25,'#805c5d');rect(x,y,19,14,'#b28ac2');
+  rect(x+5,y+3,9,7,'#ffe6a5');
+ });
 }
-
-function move(dx,dy) {
-  if(dialogOpen) return;
-
-  const now=Date.now();
-  if(now-lastMove<105) return;
-  lastMove=now;
-
-  const nx=player.x+dx;
-  const ny=player.y+dy;
-
-  if(dx>0) player.direction='right';
-  if(dx<0) player.direction='left';
-  if(dy>0) player.direction='down';
-  if(dy<0) player.direction='up';
-
-  if(!isBlocked(nx,ny)) {
-    player.x=nx;
-    player.y=ny;
-    animationFrame++;
-  }
-
-  drawMap();
+function drawPerson(x,y,index,isAmelia=false){
+ const c=colors[index];
+ // sombra
+ rect(x-11,y+21,24,5,'#64845b');
+ // cabello
+ rect(x-9,y-20,19,16,c.hair);rect(x-12,y-14,5,13,c.hair);
+ rect(x+7,y-13,5,13,c.hair);
+ // cara
+ rect(x-7,y-15,15,14,c.skin);
+ rect(x-6,y-18,13,5,c.hair);
+ // ojos
+ rect(x-4,y-10,2,3,'#49374a');rect(x+3,y-10,2,3,'#49374a');
+ rect(x-2,y-5,5,2,'#d77d86');
+ // cuerpo
+ rect(x-9,y,19,13,c.shirt);rect(x-7,y+12,6,9,c.pants);
+ rect(x+2,y+12,6,9,c.pants);
+ rect(x-12,y+2,4,9,c.skin);rect(x+8,y+2,4,9,c.skin);
+ if(isAmelia){rect(x-12,y-21,8,5,c.bow);rect(x-8,y-24,5,5,'#ffd3e2')}
+ if(frame%2===0){rect(x-8,y+22,6,3,'#684e5e');rect(x+3,y+22,6,3,'#684e5e')}
 }
-
-function touchMove(dx,dy) {
-  move(dx,dy);
+function drawCat(x,y){
+ // Mimu, gatito blanco
+ rect(x-10,y+11,23,4,'#66865c');
+ rect(x-10,y-5,23,16,'#fff5ed');
+ rect(x-12,y-13,8,12,'#fff5ed');rect(x+6,y-13,8,12,'#fff5ed');
+ rect(x-9,y-10,4,5,'#ed9fc4');rect(x+8,y-10,4,5,'#ed9fc4');
+ rect(x-7,y-5,17,13,'#fffaf6');
+ rect(x-5,y-1,3,3,'#604a68');rect(x+4,y-1,3,3,'#604a68');
+ rect(x,y+3,3,2,'#e58da9');
+ rect(x+12,y+1,5,4,'#fff5ed');rect(x+15,y-3,4,7,'#fff5ed');
 }
-
-// ===================================
-// DIÁLOGOS Y MISIONES
-// ===================================
-
-function openDialog(title,message) {
-  dialogOpen=true;
-  document.getElementById('dialogTitle').textContent=title;
-  document.getElementById('dialogText').textContent=message;
-  document.getElementById('dialog').classList.add('show');
+function drawGift(x,y){
+ rect(x-15,y-9,30,23,'#e985ae');rect(x-17,y-12,34,6,'#f7c1d8');
+ rect(x-3,y-12,6,26,'#f8e7a5');rect(x-10,y-18,9,8,'#f8e7a5');
+ rect(x+2,y-18,9,8,'#f8e7a5');
 }
-
-function closeDialog() {
-  dialogOpen=false;
-  document.getElementById('dialog').classList.remove('show');
-
-  if(stars===4) {
-    showScreen('endingScreen');
-  }
-
-  drawMap();
+function draw(){
+ ctx.clearRect(0,0,960,600);
+ drawMap();
+ // personajes y objetivos
+ if(!quests[0]){drawPerson(480,255,2,true);text('Amelia ♡',445,220,14,'#fff')}
+ if(!quests[1]){drawCat(690,390);text('Mimu',673,360,13,'#fff')}
+ if(!quests[2]){drawGift(805,180);text('Sorpresa',775,150,13,'#fff')}
+ // jugador
+ drawPerson(px,py,avatar,false);
+ // pequeña burbuja si hay objetivo cerca
+ let near=getNear();
+ if(near){rounded(px-17,py-53,34,24,8,'#fff5dc');text('!',px-4,py-36,17,'#aa6b9a')}
 }
-
-function interact() {
-  if(dialogOpen) {
-    closeDialog();
-    return;
-  }
-
-  const npc=npcs.find(n =>
-    Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=2
-  );
-
-  if(!npc) {
-    openDialog(
-      '¡SIGUE EXPLORANDO!',
-      'Busca a los personajes y acércate a ellos para descubrir sus secretos.'
-    );
-    return;
-  }
-
-  if(!completed.includes(npc.id)) {
-    completed.push(npc.id);
-    stars++;
-    document.getElementById('starCount').textContent=stars+'/4';
-  }
-
-  let message=npc.message.replace('AVENTURERO',playerName);
-
-  openDialog(npc.title,message);
+function getNear(){
+ return missions.find(m=>!quests[missions.indexOf(m)]&&Math.hypot(px-m.x,py-m.y)<62);
 }
-
-// ===================================
-// TECLADO
-// ===================================
-
-document.addEventListener('keydown',e => {
-  // No bloquear las letras cuando se escribe el nombre
-  if(
-    e.target.tagName==='INPUT' ||
-    e.target.tagName==='TEXTAREA' ||
-    e.target.isContentEditable
-  ) return;
-
-  if(!document.getElementById('gameScreen').classList.contains('active')) return;
-
-  const directions={
-    ArrowUp:[0,-1],
-    ArrowDown:[0,1],
-    ArrowLeft:[-1,0],
-    ArrowRight:[1,0]
-  };
-
-  if(directions[e.key]) {
-    e.preventDefault();
-    if(!e.repeat) move(...directions[e.key]);
-    return;
-  }
-
-  if(e.key===' ' || e.key==='Enter' || e.key.toLowerCase()==='a') {
-    e.preventDefault();
-    if(!e.repeat) interact();
-  }
+function showChoose(){
+ document.getElementById('title').classList.add('hidden');
+ document.getElementById('choose').classList.remove('hidden');
+ screen='choose';
+}
+function selectAvatar(n,el){
+ avatar=n;
+ document.querySelectorAll('.avatar').forEach(a=>a.classList.remove('selected'));
+ el.classList.add('selected');
+}
+function startGame(){
+ const val=document.getElementById('playerName').value.trim();
+ playerName=val||'Aventurero';
+ document.getElementById('choose').classList.add('hidden');
+ document.getElementById('hud').classList.remove('hidden');
+ document.getElementById('quest').classList.remove('hidden');
+ document.getElementById('action').classList.remove('hidden');
+ document.getElementById('playerLabel').textContent=playerName;
+ document.getElementById('status').textContent='EXPLORA EL PUEBLO MÁGICO';
+ screen='game';draw();
+}
+function updateQuest(){
+ document.getElementById('stars').textContent=stars;
+ ['q1','q2','q3'].forEach((id,i)=>{
+  document.getElementById(id).textContent=(quests[i]?'✓ ':'☆ ')+
+  ['Habla con Amelia','Encuentra a Mimu','Descubre la sorpresa'][i];
+ });
+ if(quests.every(Boolean)){
+  setTimeout(()=>document.getElementById('end').classList.remove('hidden'),500);
+ }
+}
+function say(message){
+ const d=document.getElementById('dialog');
+ d.innerHTML=message+' <button onclick="closeDialog()">OK</button>';
+ d.style.display='block';dialogOpen=true;
+}
+function closeDialog(){
+ document.getElementById('dialog').style.display='none';dialogOpen=false;
+}
+function interact(){
+ if(screen!=='game')return;
+ if(dialogOpen){closeDialog();return}
+ const m=getNear();
+ if(!m){say('¡Sigue explorando! Busca los personajes y objetos que tienen una sorpresa para ti.');return}
+ const i=missions.indexOf(m);
+ if(i===0){
+  quests[0]=true;stars++;
+  say('🌸 <strong>Amelia:</strong> ¡Hola, '+playerName+'! Qué alegría que hayas venido. ¡Me encanta compartir esta aventura contigo!');
+ }else if(i===1){
+  quests[1]=true;stars++;
+  say('🐱 <strong>Mimu:</strong> ¡Miau! Encontraste a mi pequeño compañero mágico. ¡Ahora vamos por la última sorpresa!');
+ }else{
+  quests[2]=true;stars++;
+  say('🎁 <strong>¡Sorpresa encontrada!</strong> Has completado todas las misiones. ¡Hay una invitación muy especial esperándote!');
+ }
+ updateQuest();draw();
+}
+function move(dx,dy){
+ if(screen!=='game'||dialogOpen)return;
+ let nx=px+dx,ny=py+dy;
+ if(nx<22||nx>938||ny<25||ny>475)return;
+ // evitar el bloque del castillo
+ if(nx>380&&nx<575&&ny<180)return;
+ // evitar casas
+ if(nx>85&&nx<180&&ny>235&&ny<300)return;
+ if(nx>725&&nx<815&&ny>265&&ny<330)return;
+ if(nx>100&&nx<195&&ny>450&&ny<490)return;
+ px=nx;py=ny;frame++;
+ draw();
+}
+document.addEventListener('keydown',e=>{
+ if(screen!=='game')return;
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+ if(e.key==='e'||e.key==='E'||e.key===' '){interact();return}
+ const step=8;
+ if(e.key==='ArrowUp'||e.key.toLowerCase()==='w'){dir='up';move(0,-step)}
+ if(e.key==='ArrowDown'||e.key.toLowerCase()==='s'){dir='down';move(0,step)}
+ if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){dir='left';move(-step,0)}
+ if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){dir='right';move(step,0)}
 });
-
-// ===================================
-// ANIMACIÓN
-// ===================================
-
-function gameLoop() {
-  if(document.getElementById('gameScreen').classList.contains('active') && !dialogOpen) {
-    animationFrame++;
-    drawMap();
-  }
-
-  requestAnimationFrame(gameLoop);
+document.querySelectorAll('#mobile button').forEach(b=>{
+ const run=()=>{const k=b.dataset.key;const s=12;
+  if(k==='ArrowUp')move(0,-s);if(k==='ArrowDown')move(0,s);
+  if(k==='ArrowLeft')move(-s,0);if(k==='ArrowRight')move(s,0);
+ };
+ b.addEventListener('click',run);
+});
+function confirmWhatsApp(){
+ const phone='523316225740';
+ const msg='¡Hola! Confirmo mi asistencia al cumpleaños de Amelia Charlotte el 5 de diciembre. 🎀';
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
 }
-
-// ===================================
-// WHATSAPP
-// ===================================
-
-function confirmAttendance() {
-  const phone='523316225740';
-
-  const message=
-    '¡Hola! Soy '+playerName+
-    '. Quiero confirmar mi asistencia al cumpleaños de Amelia Charlotte el 5 de diciembre de 2026. ¡Gracias por la invitación!';
-
-  window.open(
-    'https://wa.me/'+phone+'?text='+encodeURIComponent(message),
-    '_blank'
-  );
-}
-
-// ===================================
-// INICIO
-// ===================================
-
-drawPreviews();
-drawMap();
-gameLoop();
-
+draw();
 </script>
 </body>
 </html>
