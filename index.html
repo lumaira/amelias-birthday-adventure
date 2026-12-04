@@ -10,11 +10,8 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:15px;
- text-align:center;
- font-family:Georgia,serif;
- color:#594663;
+ margin:0;padding:15px;text-align:center;
+ font-family:Georgia,serif;color:#594663;
  background:linear-gradient(135deg,#f9e5ee,#e9e2f7,#e2f1e6);
 }
 
@@ -22,117 +19,78 @@ h1{color:#986b99;font-size:clamp(24px,5vw,38px)}
 .subtitle{margin-bottom:18px;color:#856e8b}
 
 .game{
- max-width:1050px;
- margin:auto;
- padding:14px;
- background:#fff9fc;
- border:3px solid #d9b7d7;
- border-radius:22px;
- box-shadow:0 12px 35px #77557b30;
+ max-width:1050px;margin:auto;padding:14px;
+ background:#fff9fc;border:3px solid #d9b7d7;
+ border-radius:22px;box-shadow:0 12px 35px #77557b30;
 }
 
 canvas{
- display:block;
- width:100%;
- height:auto;
- aspect-ratio:8/5;
- border:3px solid #a98aaf;
- border-radius:14px;
- image-rendering:pixelated;
+ display:block;width:100%;height:auto;
+ aspect-ratio:8/5;border:3px solid #a98aaf;
+ border-radius:14px;image-rendering:pixelated;
  touch-action:none;
 }
 
 .panel{
- background:#f5e9f3;
- border-radius:13px;
- padding:12px;
- margin:12px auto;
+ background:#f5e9f3;border-radius:13px;
+ padding:12px;margin:12px auto;
 }
 
 button,input{
- font:inherit;
- border-radius:12px;
- padding:11px 15px;
+ font:inherit;border-radius:12px;padding:11px 15px;
  border:2px solid #c69dc5;
 }
 
 button{
- background:#b987b6;
- color:white;
- cursor:pointer;
- margin:5px;
- font-weight:bold;
+ background:#b987b6;color:white;cursor:pointer;
+ margin:5px;font-weight:bold;
 }
-
 button:hover{background:#9d6d9c}
 
 input{
- background:white;
- color:#604b69;
- width:min(280px,90%);
- margin:10px;
+ background:white;color:#604b69;
+ width:min(280px,90%);margin:10px;
 }
 
 .hidden{display:none!important}
 
 .avatar-options{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
  gap:9px;
 }
 
 .avatar-options button{
- background:#ead9eb;
- color:#694f72;
- padding:12px 5px;
+ background:#ead9eb;color:#694f72;padding:12px 5px;
 }
 
 .avatar-options button.selected{
- background:#986b99;
- color:white;
+ background:#986b99;color:white;
 }
 
 .avatar-options canvas{
- width:100px;
- height:115px;
- max-width:100%;
- border:0;
- border-radius:0;
- background:transparent;
- margin:auto;
- image-rendering:pixelated;
+ width:100px;height:115px;max-width:100%;
+ border:0;border-radius:0;background:transparent;
+ margin:auto;image-rendering:pixelated;
 }
 
-.avatar-options span{
- display:block;
- margin-top:5px;
-}
+.avatar-options span{display:block;margin-top:5px}
 
 #dialog{
- display:none;
- background:white;
- border:2px solid #d8b2d4;
- border-radius:14px;
- padding:15px;
- margin:12px auto;
- max-width:700px;
- line-height:1.6;
+ display:none;background:white;
+ border:2px solid #d8b2d4;border-radius:14px;
+ padding:15px;margin:12px auto;
+ max-width:700px;line-height:1.6;
 }
 
 #mobile{
- display:none;
- grid-template-columns:repeat(3,58px);
+ display:none;grid-template-columns:repeat(3,58px);
  grid-template-rows:repeat(2,52px);
- justify-content:center;
- gap:5px;
- margin:12px auto;
+ justify-content:center;gap:5px;margin:12px auto;
  touch-action:none;
 }
 
 #mobile button{
- margin:0;
- padding:5px;
- font-size:22px;
+ margin:0;padding:5px;font-size:22px;
  touch-action:none;
 }
 
@@ -142,32 +100,24 @@ input{
 #right{grid-column:3;grid-row:2}
 
 #action{
- display:none;
- background:#9773b1;
- min-width:160px;
+ display:none;background:#9773b1;min-width:160px;
 }
 
 #ending{
- background:#fff4fa;
- border-radius:16px;
- padding:20px;
- margin-top:12px;
+ background:#fff4fa;border-radius:16px;
+ padding:20px;margin-top:12px;
 }
 
 #ending h2{color:#a16b9a}
 
 .invite{
- background:#f4e4f1;
- border-radius:14px;
- padding:15px;
- max-width:470px;
- margin:15px auto;
- line-height:1.8;
+ background:#f4e4f1;border-radius:14px;
+ padding:15px;max-width:470px;
+ margin:15px auto;line-height:1.8;
 }
 
 .whatsapp{
- background:#398b68;
- border-color:#398b68;
+ background:#398b68;border-color:#398b68;
  font-size:17px;
 }
 
@@ -298,26 +248,20 @@ function removeBackground(img){
  const queue=new Int32Array(w*h);
  let head=0,tail=0;
 
- function isBackground(i){
-  const r=d[i*4];
-  const g=d[i*4+1];
-  const b=d[i*4+2];
-
+ function isBackground(pos){
+  const r=d[pos*4];
+  const g=d[pos*4+1];
+  const b=d[pos*4+2];
   const max=Math.max(r,g,b);
   const min=Math.min(r,g,b);
   const brightness=(r+g+b)/3;
-  const neutral=max-min<48;
-
-  return brightness>155 && neutral;
+  return brightness>155 && max-min<48;
  }
 
  function addPixel(pos){
   if(pos<0 || pos>=w*h || visited[pos])return;
   visited[pos]=1;
-
-  if(isBackground(pos)){
-   queue[tail++]=pos;
-  }
+  if(isBackground(pos))queue[tail++]=pos;
  }
 
  for(let x=0;x<w;x++){
@@ -332,7 +276,6 @@ function removeBackground(img){
 
  while(head<tail){
   const pos=queue[head++];
-
   d[pos*4+3]=0;
 
   const x=pos%w;
@@ -353,37 +296,12 @@ function removeBackground(img){
 ===================================== */
 
 const sheets={
-
- amelia:{
-  cols:4,rows:1,
-  preview:{x:0,y:0,w:1,h:1}
- },
-
- archer:{
-  cols:4,rows:4,
-  preview:{x:0,y:0,w:1,h:1}
- },
-
- knight:{
-  cols:3,rows:2,
-  preview:{x:0,y:0,w:1,h:1}
- },
-
- fairy:{
-  cols:4,rows:2,
-  preview:{x:0,y:0,w:1,h:1}
- },
-
- mage:{
-  cols:1,rows:1,
-  crop:{x:0,y:0,w:230,h:300}
- },
-
- mimu:{
-  cols:4,rows:8,
-  preview:{x:0,y:0,w:1,h:1}
- }
-
+ amelia:{cols:4,rows:1},
+ archer:{cols:4,rows:4},
+ knight:{cols:3,rows:2},
+ fairy:{cols:4,rows:2},
+ mage:{cols:1,rows:1,crop:{x:0,y:0,w:230,h:300}},
+ mimu:{cols:4,rows:8}
 };
 
 const heroes=[
@@ -403,14 +321,13 @@ function loadImages(){
   const img=new Image();
 
   img.onload=()=>{
-
    images[name]=img;
 
    try{
     processed[name]=removeBackground(img);
    }catch(error){
-    console.warn("No se pudo quitar el fondo:",name);
     processed[name]=img;
+    console.warn("No se pudo quitar el fondo:",name);
    }
 
    loaded++;
@@ -422,22 +339,17 @@ function loadImages(){
     buildHeroOptions();
     document.getElementById("loading").textContent="✨ ¡Mundo preparado!";
    }
-
   };
 
   img.onerror=()=>{
    console.warn("No se pudo cargar:",file);
    loaded++;
 
-   if(loaded===entries.length){
-    buildHeroOptions();
-   }
+   if(loaded===entries.length)buildHeroOptions();
   };
 
   img.src=A+file;
-
  });
-
 }
 
 /* =====================================
@@ -467,7 +379,7 @@ const speed=220;
 const missions=[
  "🌸 Misión 1: Acércate a Amelia y habla con ella.",
  "🐱 Misión 2: Encuentra a Mimu en el jardín.",
- "🏰 Misión 3: Encuentra la entrada del castillo.",
+ "🏰 Misión 3: Llega a la gran puerta del castillo y entra.",
  "🎂 Misión 4: Encuentra el pastel mágico.",
  "⭐ ¡Aventura completada!"
 ];
@@ -505,13 +417,10 @@ function buildHeroOptions(){
   label.textContent=hero.name;
 
   btn.append(preview,label);
-
   btn.onclick=()=>selectAvatar(hero.id);
-
   container.appendChild(btn);
 
   drawPreview(hero.id,preview);
-
  });
 
  selectAvatar("archer");
@@ -544,11 +453,8 @@ function drawPreview(name,preview){
  const dw=sw*ratio;
  const dh=sh*ratio;
 
- c.drawImage(
-  source,
-  sx,sy,sw,sh,
-  (120-dw)/2,(120-dh)/2,dw,dh
- );
+ c.drawImage(source,sx,sy,sw,sh,
+  (120-dw)/2,(120-dh)/2,dw,dh);
 }
 
 function selectAvatar(id){
@@ -558,7 +464,6 @@ function selectAvatar(id){
  document.querySelectorAll(".avatar-options button").forEach(btn=>{
   btn.classList.toggle("selected",btn.dataset.avatar===id);
  });
-
 }
 
 /* =====================================
@@ -572,10 +477,11 @@ function startGame(){
 
  scene="village";
  stage=0;
-
  px=480;
  py=500;
  direction="down";
+
+ document.getElementById("status").textContent="🌷 VILLA ESTRELLITA";
 
  updateQuest();
  draw(0);
@@ -595,15 +501,9 @@ function updateQuest(){
 }
 
 function safeName(s){
-
  return s.replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
-
 }
 
 /* =====================================
@@ -613,7 +513,6 @@ function safeName(s){
 function say(message){
 
  dialogOpen=true;
-
  document.getElementById("dialogText").innerHTML=message;
  document.getElementById("dialog").style.display="block";
 }
@@ -635,8 +534,8 @@ function getTarget(){
 
   if(stage===0)return{x:480,y:290};
   if(stage===1)return{x:700,y:400};
-  if(stage===2)return{x:480,y:160};
 
+  if(stage===2)return{x:480,y:480};
  }
 
  if(scene==="castle" && stage===3){
@@ -655,11 +554,9 @@ function interact(){
 
  const target=getTarget();
 
- if(!target || Math.hypot(px-target.x,py-target.y)>105){
-
-  say("✨ ¡Sigue explorando! Acércate al personaje u objeto que indica tu misión.");
+ if(!target || Math.hypot(px-target.x,py-target.y)>110){
+  say("✨ ¡Sigue explorando! Acércate al personaje o a la entrada que indica tu misión.");
   return;
-
  }
 
  if(scene==="village" && stage===0){
@@ -690,13 +587,14 @@ function interact(){
   stage=3;
 
   px=480;
-  py=500;
+  py=520;
+  direction="up";
 
   document.getElementById("status").textContent="🏰 CASTILLO ENCANTADO";
 
   say(
-   "🏰 ¡Has llegado al castillo encantado! "+
-   "Ahora busca el pastel mágico en el gran salón."
+   "🏰 ¡Has cruzado la gran puerta del castillo! "+
+   "¡Qué lugar tan maravilloso! Ahora busca el pastel mágico en el gran salón."
   );
 
  }
@@ -717,7 +615,7 @@ function interact(){
 }
 
 /* =====================================
-   7. ESCENARIOS SENCILLOS
+   7. VILLA ESTRELLITA
 ===================================== */
 
 function drawVillage(){
@@ -749,7 +647,7 @@ function drawVillage(){
  ctx.fillStyle="#a8d39c";
  ctx.fillRect(0,280,960,320);
 
- /* Caminos */
+ /* Camino */
 
  ctx.fillStyle="#eacb9c";
  ctx.beginPath();
@@ -760,31 +658,28 @@ function drawVillage(){
  ctx.closePath();
  ctx.fill();
 
- ctx.beginPath();
- ctx.moveTo(430,350);
- ctx.lineTo(430,280);
- ctx.lineTo(530,280);
- ctx.lineTo(530,350);
- ctx.fill();
+ /* Castillo al fondo */
+
+ drawCastleExterior();
 
  /* Casas */
 
- drawHouse(100,220,"#e7b7a9","#9c779d");
- drawHouse(720,220,"#e8d1a0","#8cae9a");
- drawHouse(350,165,"#d5b8df","#9d7aa7");
+ drawHouse(75,245,"#e7b7a9","#9c779d");
+ drawHouse(730,245,"#e8d1a0","#8cae9a");
+ drawHouse(260,245,"#d5b8df","#9d7aa7");
 
  /* Árboles */
 
- drawTree(80,400);
- drawTree(870,420);
- drawTree(180,480);
+ drawTree(80,420);
+ drawTree(875,420);
+ drawTree(180,485);
  drawTree(790,500);
 
  /* Flores */
 
  for(let i=0;i<45;i++){
   const x=(i*137)%950;
-  const y=300+(i*83)%270;
+  const y=310+(i*83)%270;
 
   ctx.fillStyle=i%2===0?"#f6d1e7":"#fff0ad";
   ctx.beginPath();
@@ -803,10 +698,6 @@ function drawVillage(){
  ctx.beginPath();
  ctx.ellipse(480,277,48,15,0,0,Math.PI*2);
  ctx.fill();
-
- ctx.fillStyle="#b58bb9";
- ctx.fillRect(470,260,20,24);
-
 }
 
 function drawHouse(x,y,wall,roof){
@@ -844,105 +735,238 @@ function drawTree(x,y){
  ctx.beginPath();
  ctx.arc(x-20,y-30,20,0,Math.PI*2);
  ctx.fill();
-
 }
 
-function drawCastle(){
+/* =====================================
+   8. CASTILLO EXTERIOR Y SU ENTRADA
+===================================== */
 
- const sky=ctx.createLinearGradient(0,0,0,600);
- sky.addColorStop(0,"#b9c9e6");
- sky.addColorStop(1,"#eadcf0");
+function drawCastleExterior(){
 
- ctx.fillStyle=sky;
- ctx.fillRect(0,0,960,600);
+ /* Edificio */
 
- /* Jardín exterior */
+ ctx.fillStyle="#c4b2ce";
+ ctx.fillRect(320,105,320,190);
 
- ctx.fillStyle="#a9c99e";
- ctx.fillRect(0,350,960,250);
-
- /* Castillo */
-
- ctx.fillStyle="#a99bb9";
- ctx.fillRect(220,160,520,440);
+ ctx.fillStyle="#d5c4dc";
+ ctx.fillRect(270,145,420,150);
 
  /* Torres laterales */
 
- ctx.fillRect(150,100,130,500);
- ctx.fillRect(680,100,130,500);
+ ctx.fillStyle="#b39fbe";
+ ctx.fillRect(275,90,95,205);
+ ctx.fillRect(590,90,95,205);
 
- /* Torres centrales */
+ /* Torre central */
 
- ctx.fillStyle="#c0aecb";
- ctx.fillRect(350,80,105,520);
- ctx.fillRect(505,80,105,520);
+ ctx.fillStyle="#d8c6e0";
+ ctx.fillRect(405,45,150,250);
 
  /* Techos */
 
- ctx.fillStyle="#876d99";
+ ctx.fillStyle="#896f9c";
 
  function roof(x,y,w){
   ctx.beginPath();
   ctx.moveTo(x-15,y);
-  ctx.lineTo(x+w/2,y-95);
+  ctx.lineTo(x+w/2,y-65);
   ctx.lineTo(x+w+15,y);
   ctx.closePath();
   ctx.fill();
  }
 
- roof(140,110,150);
- roof(335,90,135);
- roof(485,90,135);
- roof(665,110,150);
+ roof(265,95,115);
+ roof(400,50,160);
+ roof(580,95,115);
 
  /* Ventanas */
 
- ctx.fillStyle="#f9e8b0";
+ ctx.fillStyle="#fff0b7";
 
- [185,385,540,715].forEach(x=>{
+ [320,450,510,640].forEach(x=>{
   ctx.beginPath();
-  ctx.arc(x,205,25,Math.PI,0);
-  ctx.lineTo(x+25,260);
-  ctx.lineTo(x-25,260);
+  ctx.arc(x,165,15,Math.PI,0);
+  ctx.lineTo(x+15,200);
+  ctx.lineTo(x-15,200);
   ctx.fill();
  });
 
- /* Puerta */
+ /* Arco de piedra */
 
- ctx.fillStyle="#654b68";
+ ctx.fillStyle="#e5d7e8";
  ctx.beginPath();
- ctx.arc(480,510,85,Math.PI,0);
- ctx.lineTo(565,600);
- ctx.lineTo(395,600);
+ ctx.moveTo(410,295);
+ ctx.lineTo(410,225);
+ ctx.arc(480,225,70,Math.PI,0);
+ ctx.lineTo(550,295);
+ ctx.closePath();
  ctx.fill();
 
- ctx.fillStyle="#b987b6";
+ /* Marco dorado */
+
+ ctx.strokeStyle="#d7ad5b";
+ ctx.lineWidth=9;
  ctx.beginPath();
- ctx.arc(480,510,65,Math.PI,0);
- ctx.lineTo(545,600);
- ctx.lineTo(415,600);
+ ctx.arc(480,240,59,Math.PI,0);
+ ctx.lineTo(539,295);
+ ctx.stroke();
+
+ /* Puerta rosa */
+
+ ctx.fillStyle="#a96f91";
+ ctx.fillRect(425,238,110,70);
+
+ ctx.fillStyle="#c987ac";
+ ctx.beginPath();
+ ctx.arc(480,238,55,Math.PI,0);
+ ctx.lineTo(535,308);
+ ctx.lineTo(425,308);
  ctx.fill();
 
- /* Camino */
+ /* Dos hojas de madera */
 
- ctx.fillStyle="#e5c99f";
+ ctx.strokeStyle="#875674";
+ ctx.lineWidth=3;
  ctx.beginPath();
- ctx.moveTo(390,600);
- ctx.lineTo(570,600);
- ctx.lineTo(530,410);
- ctx.lineTo(430,410);
+ ctx.moveTo(480,238);
+ ctx.lineTo(480,308);
+ ctx.stroke();
+
+ /* Listones */
+
+ ctx.strokeStyle="#e7b6d0";
+ ctx.lineWidth=3;
+
+ [445,460,500,515].forEach(x=>{
+  ctx.beginPath();
+  ctx.moveTo(x,260);
+  ctx.lineTo(x,305);
+  ctx.stroke();
+ });
+
+ /* Herrajes dorados */
+
+ ctx.fillStyle="#f6d57e";
+ ctx.beginPath();
+ ctx.arc(467,278,5,0,Math.PI*2);
+ ctx.arc(493,278,5,0,Math.PI*2);
  ctx.fill();
 
- /* Estrellas */
+ /* Camino a la puerta */
 
- sparkle(110,100,12,"#fff1b1");
- sparkle(850,140,12,"#fff1b1");
- sparkle(480,45,14,"#fff1b1");
+ ctx.fillStyle="#e8cba6";
+ ctx.beginPath();
+ ctx.moveTo(400,600);
+ ctx.lineTo(430,295);
+ ctx.lineTo(530,295);
+ ctx.lineTo(560,600);
+ ctx.closePath();
+ ctx.fill();
+
+ /* Letrero */
+
+ ctx.fillStyle="#fff7e8";
+ ctx.fillRect(395,320,170,30);
+ ctx.strokeStyle="#c29b61";
+ ctx.lineWidth=2;
+ ctx.strokeRect(395,320,170,30);
+
+ ctx.fillStyle="#765b80";
+ ctx.font="bold 15px Georgia";
+ ctx.textAlign="center";
+ ctx.fillText("CASTILLO ENCANTADO",480,340);
+
+ /* Brillos */
+
+ sparkle(365,100,10,"#fff1b1");
+ sparkle(595,110,10,"#fff1b1");
+ sparkle(480,30,12,"#fff1b1");
 
 }
 
 /* =====================================
-   8. SPRITES
+   9. INTERIOR DEL CASTILLO
+===================================== */
+
+function drawCastleInterior(){
+
+ const sky=ctx.createLinearGradient(0,0,0,600);
+ sky.addColorStop(0,"#e9dff2");
+ sky.addColorStop(1,"#f8e8ee");
+
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,960,600);
+
+ /* Paredes */
+
+ ctx.fillStyle="#d4bfdc";
+ ctx.fillRect(0,0,960,410);
+
+ /* Suelo */
+
+ ctx.fillStyle="#c9a9b9";
+ ctx.fillRect(0,410,960,190);
+
+ /* Alfombra */
+
+ ctx.fillStyle="#a77eaa";
+ ctx.fillRect(370,410,220,190);
+
+ ctx.strokeStyle="#f3d6a0";
+ ctx.lineWidth=5;
+ ctx.strokeRect(385,420,190,180);
+
+ /* Columnas */
+
+ [120,800].forEach(x=>{
+  ctx.fillStyle="#f3e5f1";
+  ctx.fillRect(x,90,55,320);
+
+  ctx.fillStyle="#ad8fb8";
+  ctx.fillRect(x-12,85,80,18);
+  ctx.fillRect(x-12,400,80,18);
+ });
+
+ /* Ventanas */
+
+ [270,690].forEach(x=>{
+  ctx.fillStyle="#fff0b9";
+  ctx.beginPath();
+  ctx.arc(x,160,55,Math.PI,0);
+  ctx.lineTo(x+55,285);
+  ctx.lineTo(x-55,285);
+  ctx.fill();
+
+  ctx.strokeStyle="#ad8fb8";
+  ctx.lineWidth=7;
+  ctx.stroke();
+ });
+
+ /* Lámparas */
+
+ sparkle(480,85,22,"#fff1b1");
+ sparkle(200,120,12,"#fff1b1");
+ sparkle(760,120,12,"#fff1b1");
+
+ /* Puerta por donde entró el jugador */
+
+ ctx.fillStyle="#a96f91";
+ ctx.fillRect(420,0,120,120);
+
+ ctx.fillStyle="#c987ac";
+ ctx.beginPath();
+ ctx.arc(480,0,60,Math.PI,0);
+ ctx.fill();
+
+ ctx.fillStyle="#f6d57e";
+ ctx.beginPath();
+ ctx.arc(515,70,5,0,Math.PI*2);
+ ctx.fill();
+
+}
+
+/* =====================================
+   10. SPRITES Y PERSONAJES
 ===================================== */
 
 function drawSprite(name,x,y,w,h,time,walk=false,dir=direction){
@@ -963,63 +987,50 @@ function drawSprite(name,x,y,w,h,time,walk=false,dir=direction){
 
  }else{
 
-  const cols=config.cols;
-  const rows=config.rows;
+  const frameW=source.width/config.cols;
+  const frameH=source.height/config.rows;
 
-  const frameW=source.width/cols;
-  const frameH=source.height/rows;
-
-  let col=walk?Math.floor(time/150)%cols:0;
+  const col=walk?Math.floor(time/150)%config.cols:0;
 
   let row=0;
 
-  if(rows>=4){
-
-   row={
-    down:0,
-    left:2,
-    right:2,
-    up:3
-   }[dir] ?? 0;
-
-  }else if(rows===2){
-
+  if(config.rows>=4){
+   row={down:0,left:2,right:2,up:3}[dir]??0;
+  }else if(config.rows===2){
    row=(dir==="left" || dir==="right")?1:0;
-
   }
 
   sx=col*frameW;
   sy=row*frameH;
   sw=frameW;
   sh=frameH;
-
  }
 
  ctx.save();
  ctx.imageSmoothingEnabled=false;
 
- if(dir==="right" && name!=="amelia" && name!=="mimu"){
+ /* Corrección de orientación horizontal */
+
+ if(dir==="left" && name!=="amelia" && name!=="mimu"){
+
   ctx.translate(x,0);
   ctx.scale(-1,1);
 
   ctx.drawImage(
-   source,
-   sx,sy,sw,sh,
+   source,sx,sy,sw,sh,
    -w/2,y-h,w,h
   );
 
  }else{
 
   ctx.drawImage(
-   source,
-   sx,sy,sw,sh,
+   source,sx,sy,sw,sh,
    x-w/2,y-h,w,h
   );
 
  }
 
  ctx.restore();
-
  return true;
 }
 
@@ -1053,18 +1064,12 @@ function sparkle(x,y,size,color){
  ctx.fill();
 }
 
-/* =====================================
-   9. PERSONAJES Y OBJETOS
-===================================== */
-
 function drawAmelia(){
-
  drawSprite("amelia",480,310,85,110,0,false,"down");
  drawLabel("Amelia",480,345);
 }
 
 function drawMimu(time){
-
  drawSprite("mimu",700,420,90,95,time,true,"down");
  drawLabel("Mimu",700,450);
 }
@@ -1074,35 +1079,29 @@ function drawCake(){
  const img=processed.cake;
 
  if(img){
-
   ctx.imageSmoothingEnabled=false;
   ctx.drawImage(img,400,220,160,125);
-
  }else{
-
   ctx.fillStyle="#e9a6c9";
   ctx.fillRect(420,285,120,65);
-
   ctx.fillStyle="#fff0f5";
   ctx.fillRect(410,270,140,20);
-
  }
-
 }
 
 function drawPlayer(time){
 
  drawSprite(
-  selectedHero,
-  px,py,
-  85,105,
-  time,
-  moving,
-  direction
+  selectedHero,px,py,85,105,
+  time,moving,direction
  );
 
  drawLabel(playerName,px,py+5);
 }
+
+/* =====================================
+   11. OBJETIVOS Y DIBUJO
+===================================== */
 
 function drawTarget(time){
 
@@ -1111,20 +1110,19 @@ function drawTarget(time){
 
  const distance=Math.hypot(px-target.x,py-target.y);
 
- if(distance<170){
+ if(distance<190){
 
   const bob=Math.sin(time/180)*5;
 
-  sparkle(target.x,target.y-80+bob,13,"#fff0a0");
-  drawLabel("¡Aquí!",target.x,target.y-105+bob);
+  sparkle(target.x,target.y-85+bob,13,"#fff0a0");
 
+  if(scene==="village" && stage===2){
+   drawLabel("¡ENTRADA!",target.x,target.y-115+bob);
+  }else{
+   drawLabel("¡Aquí!",target.x,target.y-110+bob);
+  }
  }
-
 }
-
-/* =====================================
-   10. DIBUJAR JUEGO
-===================================== */
 
 function draw(time=0){
 
@@ -1133,15 +1131,13 @@ function draw(time=0){
   drawVillage();
   drawAmelia();
 
-  if(stage>=1){
-   drawMimu(time);
-  }
+  if(stage>=1)drawMimu(time);
 
  }else if(scene==="castle"){
 
-  drawCastle();
+  drawCastleInterior();
   drawCake();
-  drawLabel("GRAN SALÓN",480,95);
+  drawLabel("GRAN SALÓN",480,385);
 
  }
 
@@ -1150,7 +1146,7 @@ function draw(time=0){
 }
 
 /* =====================================
-   11. MOVIMIENTO
+   12. MOVIMIENTO
 ===================================== */
 
 function movePlayer(dx,dy){
@@ -1171,8 +1167,8 @@ function gameLoop(timestamp){
  if(document.getElementById("play").classList.contains("hidden"))return;
 
  const dt=Math.min((timestamp-(lastTime||timestamp))/1000,.04);
-
  lastTime=timestamp;
+
  moving=false;
 
  if(!dialogOpen){
@@ -1194,9 +1190,7 @@ function gameLoop(timestamp){
     dx/length*speed*dt,
     dy/length*speed*dt
    );
-
   }
-
  }
 
  draw(timestamp);
@@ -1204,7 +1198,7 @@ function gameLoop(timestamp){
 }
 
 /* =====================================
-   12. TECLADO
+   13. TECLADO
 ===================================== */
 
 document.addEventListener("keydown",e=>{
@@ -1214,10 +1208,8 @@ document.addEventListener("keydown",e=>{
  }
 
  if(e.code==="Enter"||e.code==="KeyE"){
-
   if(!e.repeat)interact();
   return;
-
  }
 
  keys[e.code]=true;
@@ -1233,17 +1225,15 @@ window.addEventListener("blur",()=>{
 });
 
 /* =====================================
-   13. CONTROLES MÓVILES
+   14. CONTROLES MÓVILES
 ===================================== */
 
 document.querySelectorAll("#mobile button").forEach(btn=>{
 
  btn.addEventListener("pointerdown",e=>{
-
   e.preventDefault();
   touchDirection=btn.dataset.key;
   btn.setPointerCapture(e.pointerId);
-
  });
 
  const stop=e=>{
@@ -1254,11 +1244,10 @@ document.querySelectorAll("#mobile button").forEach(btn=>{
  btn.addEventListener("pointerup",stop);
  btn.addEventListener("pointercancel",stop);
  btn.addEventListener("lostpointercapture",stop);
-
 });
 
 /* =====================================
-   14. WHATSAPP
+   15. WHATSAPP
 ===================================== */
 
 function confirmWhatsApp(){
@@ -1273,11 +1262,10 @@ function confirmWhatsApp(){
   "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
   "_blank"
  );
-
 }
 
 /* =====================================
-   15. INICIO
+   16. INICIO
 ===================================== */
 
 loadImages();
